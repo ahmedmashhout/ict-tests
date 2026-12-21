@@ -8,119 +8,135 @@
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{overflow-x:clip;max-width:100%;margin:0;background:#0b1320;color:#0f172a;
-  font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;-webkit-tap-highlight-color:transparent}
+body{overflow-x:clip;max-width:100%;margin:0;background:linear-gradient(180deg,#09111f 0%,#0f1c2e 100%);color:#0f172a;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;-webkit-tap-highlight-color:transparent;min-height:100vh}
 .en{direction:ltr;text-align:left;unicode-bidi:isolate}
 .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 button,input,textarea{font-family:inherit}
 
 /* header */
-.top{position:sticky;top:0;z-index:40;background:#0f172a;border-bottom:1px solid #1e293b;padding:12px 14px}
-.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
-.badge{width:40px;height:40px;border-radius:12px;background:#059669;display:grid;place-items:center;flex:none}
+.top{position:sticky;top:0;z-index:40;background:rgba(15,23,42,.95);backdrop-filter:blur(10px);border-bottom:1px solid #1e293b;padding:12px 14px}
+.top-in{max-width:780px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.badge{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#10b981,#047857);display:grid;place-items:center;flex:none;box-shadow:0 4px 14px rgba(16,185,129,.35)}
 .badge svg{width:22px;height:22px}
 .hd{flex:1;min-width:0}
-.hd h1{margin:0;font-size:14px;font-weight:800;color:#fff;line-height:1.35}
-.hd .sub{font-size:11px;color:#6ee7b7;font-weight:700;margin-top:1px}
-.pill{background:#064e3b;border:1px solid #059669;color:#6ee7b7;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
-.prog{margin-top:10px;display:flex;align-items:center;gap:9px;max-width:760px;margin-inline:auto}
+.hd h1{margin:0;font-size:14.5px;font-weight:800;color:#fff;line-height:1.35}
+.hd .sub{font-size:11px;color:#6ee7b7;font-weight:700;margin-top:2px}
+.pill{background:#064e3b;border:1px solid #059669;color:#6ee7b7;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.prog{margin-top:10px;display:flex;align-items:center;gap:9px;max-width:780px;margin-inline:auto}
 .prog .bar{flex:1;height:9px;border-radius:999px;background:#1e293b;overflow:hidden}
-.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34d399,#059669);transition:width .35s}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34d399,#059669);transition:width .35s ease}
 .prog .c{font-size:11px;font-weight:900;color:#34d399}
 
 /* layout */
-.wrap{max-width:760px;margin:0 auto;padding:16px 12px 40px}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:24px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(0,0,0,.9);margin-bottom:14px}
-.card-h{background:linear-gradient(135deg,#0f292e,#0d3b36 45%,#065f46);color:#fff;padding:18px 18px}
-.card-h h2{margin:0;font-size:19px;font-weight:900}
-.card-h h2 .en{font-size:13px;color:#6ee7b7;font-weight:800;display:inline-block;margin-inline-start:6px}
-.card-h p{margin:4px 0 0;font-size:12px;color:#6ee7b7;font-weight:700}
+.wrap{max-width:780px;margin:0 auto;padding:18px 12px 46px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:24px;overflow:hidden;box-shadow:0 20px 45px -28px rgba(0,0,0,.85);margin-bottom:18px}
+.card-h{background:linear-gradient(135deg,#0f292e,#0d3b36 45%,#065f46);color:#fff;padding:18px 20px}
+.card-h h2{margin:0;font-size:18.5px;font-weight:900;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.card-h h2 .en{font-size:13px;color:#6ee7b7;font-weight:800;background:rgba(255,255,255,.08);padding:2px 9px;border-radius:999px}
+.card-h p{margin:5px 0 0;font-size:12px;color:#a7f3d0;font-weight:700}
 .card-b{padding:16px}
 
 /* gate */
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mk{border:1px solid #e2e8f0;background:#f8fafc;border-radius:16px;padding:10px 8px;text-align:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media (min-width:560px){.grid2{grid-template-columns:repeat(3,1fr)}}
+.mk{border:1px solid #e2e8f0;background:#f8fafc;border-radius:16px;padding:11px 8px;text-align:center}
 .mk.hi{border-color:#a7f3d0;background:#ecfdf5}
-.mk .t{font-size:11px;font-weight:800;color:#475569;line-height:1.3}
+.mk .t{font-size:11px;font-weight:800;color:#475569;line-height:1.35}
 .mk.hi .t{color:#047857}
-.mk .v{font-size:15px;font-weight:900;margin-top:2px}
+.mk .v{font-size:17px;font-weight:900;margin-top:3px;color:#0f172a}
 .mk.hi .v{color:#047857}
-.field{margin-top:12px}
-.field label{display:block;font-size:12px;font-weight:800;color:#334155;margin-bottom:5px}
-.field input{width:100%;border:2px solid #e2e8f0;border-radius:14px;padding:12px;font-size:15px;font-weight:800;color:#0f172a;background:#fff}
+.field{margin-top:14px}
+.field label{display:block;font-size:12.5px;font-weight:800;color:#334155;margin-bottom:6px}
+.field input{width:100%;border:2px solid #e2e8f0;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:800;color:#0f172a;background:#fff;transition:all .2s}
 .field input:focus{outline:0;border-color:#059669;box-shadow:0 0 0 4px #d1fae5}
 .field input.bad{border-color:#e11d48;background:#fff1f2}
-.start{width:100%;margin-top:14px;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(180deg,#059669,#047857);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px}
+.start{width:100%;margin-top:16px;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(180deg,#059669,#047857);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 8px 20px -8px rgba(5,150,105,.6);transition:transform .15s}
+.start:active{transform:scale(.98)}
 .start svg{width:18px;height:18px}
-.hint{font-size:11px;font-weight:700;color:#64748b;text-align:center;margin-top:8px}
+.hint{font-size:11.5px;font-weight:700;color:#64748b;text-align:center;margin-top:10px}
 
-/* questions */
-.q{padding:14px 16px;border-bottom:1px solid #f1f5f9}
+/* questions - English first, Arabic explanation below */
+.q{padding:16px 14px;border-bottom:1px solid #f1f5f9}
 .q:last-child{border-bottom:0}
-.q-h{display:flex;gap:9px;align-items:flex-start;direction:ltr}
-.qn{width:30px;height:30px;border-radius:10px;background:#0f172a;color:#6ee7b7;font-size:12px;font-weight:900;display:grid;place-items:center;flex:none}
+.q-h{display:flex;gap:11px;align-items:flex-start;direction:ltr}
+.qn{width:34px;height:34px;border-radius:11px;background:#0f172a;color:#6ee7b7;font-size:12px;font-weight:900;display:grid;place-items:center;flex:none;box-shadow:0 4px 10px -4px rgba(15,23,42,.5)}
 .q-t{flex:1;min-width:0}
-.q-en{font-size:14px;font-weight:800;color:#0f172a;line-height:1.55;margin:0}
-.q-ar{font-size:12.5px;font-weight:700;color:#475569;line-height:1.75;margin:4px 0 0;direction:rtl;text-align:right}
-.tf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;direction:ltr}
-.tf button{min-height:50px;display:flex;align-items:center;justify-content:center;gap:7px;background:#fff;border:2px solid #e2e8f0;border-radius:14px;font-size:14px;font-weight:900;color:#1e293b;cursor:pointer}
-.tf button .ar{font-size:11px;color:#64748b}
-.tf button.t.on{border-color:#059669;background:#ecfdf5;color:#065f46}
-.tf button.f.on{border-color:#e11d48;background:#fff1f2;color:#9f1239}
-.opts{display:grid;gap:8px;margin-top:10px}
-.opt{display:flex;gap:9px;align-items:flex-start;background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:11px 12px;text-align:left;cursor:pointer;direction:ltr}
-.opt .k{width:24px;height:24px;border-radius:8px;background:#f1f5f9;color:#334155;font-size:12px;font-weight:900;display:grid;place-items:center;flex:none}
+.q-en{font-size:15px;font-weight:800;color:#0f172a;line-height:1.55;margin:0}
+.q-ar{font-size:13px;font-weight:700;color:#475569;line-height:1.75;margin:6px 0 0;direction:rtl;text-align:right;background:#f8fafc;border-right:3px solid #10b981;padding:6px 10px;border-radius:6px 0 0 6px}
+.q-mark{display:inline-block;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;margin-inline-start:6px}
+
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;direction:ltr}
+.tf button{min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:2px solid #e2e8f0;border-radius:14px;font-size:14.5px;font-weight:900;color:#1e293b;cursor:pointer;transition:all .18s}
+.tf button:hover{border-color:#94a3b8}
+.tf button .ar{font-size:12px;color:#64748b;font-weight:700}
+.tf button.t.on{border-color:#059669;background:#ecfdf5;color:#065f46;box-shadow:0 0 0 3px #d1fae5}
+.tf button.f.on{border-color:#e11d48;background:#fff1f2;color:#9f1239;box-shadow:0 0 0 3px #ffe4e6}
+
+.opts{display:grid;gap:9px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:12px;text-align:left;cursor:pointer;direction:ltr;transition:all .18s}
+.opt:hover{border-color:#94a3b8;background:#f8fafc}
+.opt .k{width:26px;height:26px;border-radius:8px;background:#f1f5f9;color:#334155;font-size:12.5px;font-weight:900;display:grid;place-items:center;flex:none;text-transform:uppercase}
 .opt>span:not(.k){flex:1;min-width:0}
-.opt .oe{display:block;font-size:13px;font-weight:800;color:#1e293b}
-.opt .oa{display:block;font-size:11.5px;font-weight:700;color:#64748b;margin-top:2px;direction:rtl;text-align:right}
-.opt.on{border-color:#059669;background:#ecfdf5}
+.opt .oe{display:block;font-size:13.5px;font-weight:800;color:#1e293b}
+.opt .oa{display:block;font-size:12px;font-weight:700;color:#64748b;margin-top:3px;direction:rtl;text-align:right}
+.opt.on{border-color:#059669;background:#ecfdf5;box-shadow:0 0 0 3px #d1fae5}
 .opt.on .k{background:#059669;color:#fff}
 
-/* essay questions */
-.essay-box{margin-top:10px;direction:rtl;text-align:right}
-.essay-ta{width:100%;min-height:92px;resize:vertical;border:2px solid #e2e8f0;border-radius:14px;padding:11px 12px;font-size:13.5px;font-weight:700;color:#0f172a;background:#f8fafc;line-height:1.7}
+/* essay & short questions */
+.essay-box{margin-top:12px;direction:rtl;text-align:right}
+.essay-ta{width:100%;min-height:96px;resize:vertical;border:2px solid #e2e8f0;border-radius:14px;padding:12px;font-size:14px;font-weight:700;color:#0f172a;background:#f8fafc;line-height:1.7;transition:all .2s}
 .essay-ta:focus{outline:0;border-color:#059669;background:#fff;box-shadow:0 0 0 4px #d1fae5}
-.essay-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:11px;font-weight:700;color:#64748b}
-.essay-sample{margin-top:8px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:12px;padding:9px 11px;font-size:12px;font-weight:700;line-height:1.7}
-.essay-sample b{display:block;margin-bottom:3px;color:#047857}
+.short-ta{min-height:0 !important;height:48px !important;padding:10px 14px !important;resize:none}
+.essay-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:11.5px;font-weight:700;color:#64748b}
 
-/* simulation tasks */
-.sim{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:12px;margin-top:12px}
-.sim-h{display:flex;align-items:center;gap:8px;justify-content:space-between;direction:ltr}
-.sim-h .qn.task{width:auto;min-width:34px;padding:0 9px;height:30px;background:#059669;color:#fff;font-size:12px}
-.sim-t{flex:1;min-width:0}
-.sim-t .s-en{font-size:13.5px;font-weight:900;color:#0f172a;line-height:1.45}
-.sim-t .s-ar{font-size:12px;font-weight:700;color:#475569;direction:rtl;text-align:right;margin-top:2px}
-.sim-h .b{background:#0f172a;color:#6ee7b7;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.sim-h .b.full{background:#059669;color:#fff}
-.story{display:flex;gap:10px;align-items:center;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:10px 12px;margin-top:10px}
-.story .av{font-size:28px;line-height:1;flex:none}
-.story .sa{font-size:12.5px;font-weight:800;color:#065f46;line-height:1.75;margin:0}
-.story .se{font-size:11.5px;font-weight:700;color:#047857;margin:2px 0 0;line-height:1.55}
-.sim-note{font-size:11px;font-weight:700;color:#64748b;margin:6px 0 0;direction:rtl;text-align:right}
-.pool{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;min-height:44px}
-.pool.wide{flex-direction:column;flex-wrap:nowrap}
-.chip{display:flex;align-items:center;gap:9px;text-align:start;min-height:48px;background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:8px 11px;font-size:12.5px;font-weight:800;color:#0f172a;cursor:pointer;line-height:1.35;width:100%}
-.chip .ci{font-size:22px;line-height:1;flex:none}
-.chip .ct{display:block}
-.chip .en{font-size:11px;color:#475569;display:block;font-weight:700}
-.chip.sel{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 3px #fde68a}
-.bins{display:grid;gap:8px;margin-top:10px}
-@media (min-width:640px){ .bins{grid-template-columns:repeat(2,1fr)} }
-.bin{border:2px dashed #cbd5e1;border-radius:14px;padding:9px 11px;background:#fff;cursor:pointer;min-height:56px}
-.bin .bt{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:900;color:#334155}
-.bin .bi{font-size:22px;line-height:1;flex:none}
-.bin .bt .en{font-size:10.5px;color:#64748b;font-weight:700;display:block}
-.bin .got{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.bin .got span{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:800}
-.bin.hot{border-color:#f59e0b;background:#fffbeb}
-.sim-fb{margin:10px 0 0;font-size:12px;font-weight:800;border-radius:10px;padding:8px 10px;line-height:1.7}
-.sim-fb.ok{background:#ecfdf5;color:#047857}
-.sim-fb.no{background:#fff7ed;color:#9a3412}
+/* NEW INTERACTIVE TASK: Smart System Control Panel */
+.ctrl-intro{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1px solid #a7f3d0;border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.ctrl-intro .av{font-size:32px;line-height:1;flex:none}
+.ctrl-intro .ie{font-size:13px;font-weight:800;color:#065f46;margin:0;direction:ltr;text-align:left}
+.ctrl-intro .ia{font-size:12px;font-weight:700;color:#047857;margin:3px 0 0;direction:rtl;text-align:right}
+
+.mission-list{display:grid;gap:12px}
+.mission{background:#f8fafc;border:2px solid #e2e8f0;border-radius:18px;padding:14px;transition:all .25s ease}
+.mission.solved{background:#ecfdf5;border-color:#10b981;box-shadow:0 8px 20px -12px rgba(16,185,129,.45)}
+.mission.solved-late{background:#fffbeb;border-color:#f59e0b}
+.m-top{display:flex;gap:10px;align-items:flex-start;direction:ltr}
+.m-num{width:30px;height:30px;border-radius:10px;background:#0f172a;color:#6ee7b7;font-size:12px;font-weight:900;display:grid;place-items:center;flex:none}
+.mission.solved .m-num{background:#059669;color:#fff}
+.mission.solved-late .m-num{background:#d97706;color:#fff}
+.m-txt{flex:1;min-width:0}
+.m-en{font-size:14px;font-weight:800;color:#0f172a;margin:0;line-height:1.45}
+.m-ar{font-size:12.5px;font-weight:700;color:#475569;margin:4px 0 0;direction:rtl;text-align:right}
+.m-status{font-size:11px;font-weight:900;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.m-status.wait{background:#e2e8f0;color:#475569}
+.m-status.ok{background:#059669;color:#fff}
+.m-status.late{background:#d97706;color:#fff}
+
+.m-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;direction:ltr}
+.m-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 6px;background:#fff;border:2px solid #cbd5e1;border-radius:14px;cursor:pointer;transition:all .18s;color:#1e293b}
+.m-btn:hover:not(:disabled){border-color:#059669;background:#f0fdf4;transform:translateY(-2px)}
+.m-btn .ico{font-size:20px;line-height:1}
+.m-btn .en-lbl{font-size:12.5px;font-weight:900}
+.m-btn .ar-lbl{font-size:10.5px;font-weight:700;color:#64748b}
+.m-btn.correct{border-color:#059669;background:#059669;color:#fff;box-shadow:0 6px 14px -4px rgba(5,150,105,.5)}
+.m-btn.correct .ar-lbl{color:#d1fae5}
+.m-btn.wrong-try{border-color:#e11d48;background:#fff1f2;color:#9f1239;animation:shake .35s ease}
+.m-btn:disabled{cursor:default;opacity:.65}
+.m-btn.correct:disabled{opacity:1}
+
+.m-fb{margin:10px 0 0;font-size:12px;font-weight:800;border-radius:10px;padding:8px 11px;line-height:1.65;direction:rtl;text-align:right}
+.m-fb.ok{background:#d1fae5;color:#065f46}
+.m-fb.no{background:#ffe4e6;color:#9f1239}
+.m-fb.late{background:#fef3c7;color:#92400e}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%,60%{transform:translateX(-5px)}
+  40%,80%{transform:translateX(5px)}
+}
 
 /* form send status */
-.short-ta{min-height:0 !important;height:46px !important;padding:10px 12px !important;resize:none}
 .gfs{margin:12px 0 0;border-radius:14px;padding:10px 12px;font-size:12px;font-weight:800;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;text-align:start}
 .gfs svg{width:16px;height:16px;flex:0 0 16px;margin-top:2px}
 .gfs.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
@@ -129,61 +145,61 @@ button,input,textarea{font-family:inherit}
 .gfs #gf-retry{margin-top:8px;border:0;border-radius:10px;padding:8px 14px;font-size:12px;font-weight:900;color:#fff;background:#9f1239;cursor:pointer}
 
 /* submit */
-.submit{background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:16px;text-align:center;box-shadow:0 18px 40px -30px rgba(0,0,0,.9)}
-.submit button{width:100%;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(180deg,#059669,#047857);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px}
+.submit{background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:18px;text-align:center;box-shadow:0 18px 40px -30px rgba(0,0,0,.9)}
+.submit button{width:100%;border:0;border-radius:16px;padding:16px;font-size:16.5px;font-weight:900;color:#fff;background:linear-gradient(180deg,#059669,#047857);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 8px 20px -8px rgba(5,150,105,.6)}
 .submit button svg{width:18px;height:18px}
-.submit .n{display:block;font-size:11px;font-weight:700;color:#64748b;margin-top:8px}
+.submit .n{display:block;font-size:11.5px;font-weight:700;color:#64748b;margin-top:9px}
 
 /* confirm modal */
-.cf{position:fixed;inset:0;background:rgba(15,23,42,.7);display:grid;place-items:center;z-index:90;padding:16px}
-.cf-box{background:#fff;border-radius:20px;padding:18px;max-width:400px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.4)}
-.cf-box h3{margin:0 0 8px;font-size:17px;color:#0f172a}
+.cf{position:fixed;inset:0;background:rgba(15,23,42,.72);display:grid;place-items:center;z-index:90;padding:16px}
+.cf-box{background:#fff;border-radius:20px;padding:20px;max-width:410px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.cf-box h3{margin:0 0 8px;font-size:17.5px;color:#0f172a}
 .cf-lead,.cf-note{font-size:13px;color:#475569;margin:6px 0}
 .cf-box ul{padding-inline-start:18px;font-size:12.5px;color:#334155}
-.cf-act{display:flex;gap:8px;margin-top:14px}
-.cf-act button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:800;cursor:pointer}
+.cf-act{display:flex;gap:8px;margin-top:15px}
+.cf-act button{flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;cursor:pointer}
 #cf-go{background:#059669;color:#fff}
 #cf-back{background:#e2e8f0;color:#0f172a}
 
 /* result */
 #result{display:none}
 #result.on{display:block}
-.res-top{background:linear-gradient(135deg,#065f46,#0d3b36 55%,#0f292e);color:#fff;padding:22px 18px;text-align:center}
-.res-top .aw{width:56px;height:56px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center;margin:0 auto 8px}
+.res-top{background:linear-gradient(135deg,#065f46,#0d3b36 55%,#0f292e);color:#fff;padding:24px 18px;text-align:center}
+.res-top .aw{width:58px;height:58px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center;margin:0 auto 10px}
 .res-top .aw svg{width:30px;height:30px;color:#6ee7b7}
-.res-top h2{margin:0;font-size:20px;font-weight:900}
-.res-top p{margin:4px 0 0;font-size:12px;color:#a7f3d0;font-weight:700}
-.res-name{font-size:17px;font-weight:900;text-align:center;margin-top:14px}
-.res-sub{font-size:12px;font-weight:700;color:#64748b;text-align:center}
-.score{margin:14px auto 0;max-width:360px;border:2px solid #a7f3d0;border-radius:20px;padding:14px;text-align:center;background:#f0fdf4}
+.res-top h2{margin:0;font-size:21px;font-weight:900}
+.res-top p{margin:4px 0 0;font-size:12.5px;color:#a7f3d0;font-weight:700}
+.res-name{font-size:18px;font-weight:900;text-align:center;margin-top:14px}
+.res-sub{font-size:12.5px;font-weight:700;color:#64748b;text-align:center}
+.score{margin:14px auto 0;max-width:380px;border:2px solid #a7f3d0;border-radius:20px;padding:16px;text-align:center;background:#f0fdf4}
 .score .l{font-size:11px;font-weight:900;color:#047857;letter-spacing:1px}
-.score .big{font-size:40px;font-weight:900;color:#047857;line-height:1.1}
+.score .big{font-size:42px;font-weight:900;color:#047857;line-height:1.1}
 .score .big small{font-size:16px;color:#64748b}
-.score .pc{font-size:12px;font-weight:800;color:#334155}
-.parts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
-.parts div{background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:6px}
-.parts span{display:block;font-size:10px;color:#64748b;font-weight:800}
-.parts b{font-size:13px;font-weight:900;color:#0f172a;display:block}
-.retry-btn{display:inline-block;margin-top:14px;border:0;border-radius:14px;padding:11px 22px;background:#0f172a;color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+.score .pc{font-size:12.5px;font-weight:800;color:#334155}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.parts div{background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:7px}
+.parts span{display:block;font-size:10.5px;color:#64748b;font-weight:800}
+.parts b{font-size:13.5px;font-weight:900;color:#0f172a;display:block}
+.retry-btn{display:inline-block;margin-top:16px;border:0;border-radius:14px;padding:12px 24px;background:#0f172a;color:#fff;font-size:14px;font-weight:800;cursor:pointer}
 
 /* review */
 .rev{padding:16px}
-.rev h3{margin:0 0 4px;font-size:16px;font-weight:900}
+.rev h3{margin:0 0 4px;font-size:16.5px;font-weight:900}
 .rev .lead{font-size:12px;font-weight:700;color:#64748b;margin:0 0 12px}
-.wrong{border:1px solid #fecdd3;background:#fff5f6;border-radius:16px;padding:12px;margin-bottom:10px}
+.wrong{border:1px solid #fecdd3;background:#fff5f6;border-radius:16px;padding:13px;margin-bottom:10px}
 .wrong.essay-rev{border-color:#bae6fd;background:#f0f9ff}
 .wrong.essay-rev .tag{background:#0369a1}
-.wrong .tag{display:inline-block;background:#9f1239;color:#fff;font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px;margin-bottom:6px}
-.wrong .qq{font-size:13px;font-weight:800;color:#0f172a;margin:0}
+.wrong .tag{display:inline-block;background:#9f1239;color:#fff;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;margin-bottom:6px}
+.wrong .qq{font-size:13.5px;font-weight:800;color:#0f172a;margin:0;direction:ltr;text-align:left}
 .wrong .qa{font-size:12px;font-weight:700;color:#475569;margin:3px 0 0}
 .wrong .line{font-size:12px;font-weight:800;margin-top:8px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
 .wrong .line .lb{color:#64748b;flex:none}
 .wrong .mine{color:#9f1239;text-decoration:line-through}
 .wrong .mine-plain{color:#0f172a}
 .wrong .ok{color:#047857}
-.wrong .why{font-size:11.5px;font-weight:700;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:7px 9px;margin-top:8px;line-height:1.7}
-.perfect{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:16px;padding:14px;text-align:center;font-size:13px;font-weight:900;color:#047857}
-footer{text-align:center;font-size:11px;font-weight:700;color:#64748b;padding:6px 12px 20px}
+.wrong .why{font-size:12px;font-weight:700;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.7}
+.perfect{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:16px;padding:14px;text-align:center;font-size:13.5px;font-weight:900;color:#047857}
+footer{text-align:center;font-size:11.5px;font-weight:700;color:#94a3b8;padding:6px 12px 24px}
 footer b{color:#34d399}
 </style>
 </head>
@@ -218,7 +234,7 @@ footer b{color:#34d399}
         <div class="mk"><div class="t">اكتب المصطلح<br><span class="en" style="font-size:10px">Write the Term</span></div><div class="v num">5</div></div>
         <div class="mk"><div class="t">أكمل<br><span class="en" style="font-size:10px">Complete</span></div><div class="v num">5</div></div>
         <div class="mk hi"><div class="t">أسئلة مقالية<br><span class="en" style="font-size:10px">Essay Questions</span></div><div class="v num">10</div></div>
-        <div class="mk hi"><div class="t">مهمة تفاعلية<br><span class="en" style="font-size:10px">Interactive Task</span></div><div class="v num">5</div></div>
+        <div class="mk hi"><div class="t">لوحة التحكم الذكية<br><span class="en" style="font-size:10px">Interactive Task</span></div><div class="v num">5</div></div>
       </div>
 
       <div class="field">
@@ -273,7 +289,7 @@ footer b{color:#34d399}
           <div><span>اكتب المصطلح</span><b class="num" id="res-terms">0 / 5</b></div>
           <div><span>أكمل</span><b class="num" id="res-fill">0 / 5</b></div>
           <div><span>الأسئلة المقالية</span><b class="num" id="res-essay">0 / 10</b></div>
-          <div><span>المهمة التفاعلية</span><b class="num" id="res-task">0 / 5</b></div>
+          <div><span>لوحة التحكم الذكية</span><b class="num" id="res-task">0 / 5</b></div>
         </div>
       </div>
 
@@ -294,8 +310,6 @@ footer b{color:#34d399}
 </section>
 
 <footer>أ/ <b>أحمد مشحوت</b> &nbsp;•&nbsp; <b>الثاني الإعدادي</b> &nbsp;•&nbsp; Intelligent Systems</footer>
-
-
 
 <script>
 const MAX = 35;
@@ -433,25 +447,28 @@ const FILL = [
     model:'special: خاصة.' }
 ];
 
-const SIMS = [
-  { id:'s1', marks:5, n:1, ico:'🤖', wide:true,
-    title:'من يقوم بهذا الدور؟',
-    en:'Which Technology Does It?',
-    storyAr:'في كل مثال من الدرس، حدد التكنولوجيا المسؤولة: إنترنت الأشياء، الذكاء الاصطناعي، أم الروبوتات.',
-    storyEn:'For each statement from the lesson, choose the responsible technology: IoT, AI or Robotics.',
-    note:'اضغط على البطاقة، وبعدها اضغط على التكنولوجيا الصحيحة.',
-    bins:[
-      {id:'iot', ico:'📡', t:'إنترنت الأشياء', en:'IoT'},
-      {id:'ai', ico:'🧠', t:'الذكاء الاصطناعي', en:'AI'},
-      {id:'robo', ico:'🤖', t:'الروبوتات', en:'Robotics'}
-    ],
-    items:[
-      { id:'s1i1', ico:'1️⃣', t:'يربط السيارة بالأقمار الصناعية والخرائط وتجمع المستشعرات بيانات الطريق', en:'Connects the car to satellites and maps', bin:'iot', why:'IoT تربط الأجهزة بالإنترنت والأقمار الصناعية وتنقل المعلومات.' },
-      { id:'s1i2', ico:'2️⃣', t:'يحدد ما إذا كانت التربة تحتاج إلى ماء', en:'Decides whether the soil needs water', bin:'ai', why:'AI يحلل البيانات ويتخذ القرار.' },
-      { id:'s1i3', ico:'3️⃣', t:'يروي النباتات ويرش المبيدات تلقائياً', en:'Waters plants and sprays pesticides', bin:'robo', why:'الروبوتات تنفذ المهام البدنية مثل الري والرش.' },
-      { id:'s1i4', ico:'4️⃣', t:'يرسل رسالة بتعطل المحرك وموقع السيارة إلى مركز الصيانة', en:'Sends the failure message and the location', bin:'iot', why:'IoT تنقل المعلومات وتحدد الموقع (Determines location).' },
-      { id:'s1i5', ico:'5️⃣', t:'يتحرك ليعرض الإجابة على شاشة الطالب في المدرسة', en:'Moves to display the answer for the student', bin:'robo', why:'الروبوتات تتحدث وتكتب وتتحرك لعرض الإجابات.' }
-    ] }
+const MISSIONS = [
+  { id:'m1', en:'Connects the car to satellites and maps, gathering road data.',
+    ar:'يربط السيارة بالأقمار الصناعية والخرائط وتجمع المستشعرات بيانات الطريق.',
+    ans:'iot', why:'IoT تربط الأجهزة بالإنترنت والأقمار الصناعية وتنقل المعلومات.' },
+  { id:'m2', en:'Decides whether the soil needs water after analyzing data.',
+    ar:'يحدد ما إذا كانت التربة تحتاج إلى ماء بعد تحليل البيانات.',
+    ans:'ai', why:'AI يحلل البيانات ويتخذ القرار.' },
+  { id:'m3', en:'Waters plants and sprays pesticides automatically.',
+    ar:'يروي النباتات ويرش المبيدات تلقائياً.',
+    ans:'robo', why:'الروبوتات تنفذ المهام البدنية مثل الري والرش.' },
+  { id:'m4', en:'Sends the engine failure message and the location to the maintenance center.',
+    ar:'يرسل رسالة بتعطل المحرك وموقع السيارة إلى مركز الصيانة.',
+    ans:'iot', why:'IoT تنقل المعلومات وتحدد الموقع (Determines location).' },
+  { id:'m5', en:'Moves to display the answer on the student\'s screen at school.',
+    ar:'يتحرك ليعرض الإجابة على شاشة الطالب في المدرسة.',
+    ans:'robo', why:'الروبوتات تتحدث وتكتب وتتحرك لعرض الإجابات.' }
+];
+
+const TECHS = [
+  { id:'iot', ico:'📡', en:'IoT', ar:'إنترنت الأشياء' },
+  { id:'ai', ico:'🧠', en:'AI', ar:'الذكاء الاصطناعي' },
+  { id:'robo', ico:'🤖', en:'Robotics', ar:'الروبوتات' }
 ];
 
 const ESSAYS = [
@@ -487,7 +504,10 @@ const ESSAYS = [
     model:'IoT يقيس كمية الأمطار وسرعة المياه، وAI يرسل تحذيرات قبل الفيضان ويقترح طرق الإنقاذ، والروبوتات تساعد في صرف المياه وإنقاذ الناس، وعند ارتفاع الماء يُغلق الطريق تلقائياً وتُوجّه السيارات إلى طرق آمنة.' }
 ];
 
-const state = { started:false, submitted:false, name:'', num:'', tf:{}, mcq:{}, short:{}, sims:{}, essay:{} };
+const state = { started:false, submitted:false, name:'', num:'', tf:{}, mcq:{}, short:{}, missions:{}, essay:{} };
+MISSIONS.forEach(m => { state.missions[m.id] = { solved:false, wrong:false, wrongBtn:null, fb:null }; });
+
+const missionPts = () => MISSIONS.filter(m => state.missions[m.id].solved && (!FIRST_TRY || !state.missions[m.id].wrong)).length;
 
 /* ====== نموذج جوجل: الدرجة بتوصل للمستر ====== */
 const FORM = {
@@ -496,8 +516,6 @@ const FORM = {
   num:  "entry.342792870",
   score:"entry.1091416753"
 };
-SIMS.forEach(s => { state.sims[s.id] = { placed:{}, sel:null, wrong:0, wrongItems:{}, fb:null }; });
-const simPts = s => s.items.filter(i => state.sims[s.id].placed[i.id] && (!FIRST_TRY || !state.sims[s.id].wrongItems[i.id])).length;
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
@@ -515,12 +533,13 @@ function shortScore(q){
   if(!ans) return 0;
   return q.keywords.some(k => ans.includes(k)) ? 1 : 0;
 }
+
 function shortHtml(q, i, pre, kind){
   const val = esc(state.short[q.id] || '').replace(/"/g,'&quot;');
   return '<div class="q" id="w-'+q.id+'">'+
     '<div class="q-h"><span class="qn num">'+pre+(i+1)+'</span><div class="q-t">'+
-      '<p class="q-en en">'+esc(q.en)+'</p>'+
-      '<p class="q-ar">'+esc(q.ar)+' <span class="pill num" style="margin-inline-start:6px">1 Mark</span></p>'+
+      '<p class="q-en en">'+esc(q.en)+' <span class="q-mark num">1 Mark</span></p>'+
+      '<p class="q-ar">'+esc(q.ar)+'</p>'+
       '<div class="essay-box"><input type="text" class="essay-ta short-ta" data-short="'+q.id+'" value="'+val+'" placeholder="'+(kind==='term'?'اكتب المصطلح هنا...':'اكتب الكلمة الناقصة...')+'" autocomplete="off" spellcheck="false"></div>'+
     '</div></div></div>';
 }
@@ -537,6 +556,7 @@ function tfHtml(q, i){
       '</div>'+
     '</div></div></div>';
 }
+
 function mcqHtml(q, i){
   const v = state.mcq[q.id];
   const letters = ['a','b','c','d'];
@@ -552,62 +572,82 @@ function mcqHtml(q, i){
       '</div>'+
     '</div></div></div>';
 }
+
 function essayHtml(q, i){
   const val = state.essay[q.id] || '';
   return '<div class="q" id="w-'+q.id+'">'+
     '<div class="q-h"><span class="qn num">E'+(i+1)+'</span><div class="q-t">'+
-      '<p class="q-en en">'+esc(q.en)+'</p>'+
-      '<p class="q-ar">'+esc(q.ar)+' <span class="pill num" style="margin-inline-start:6px">'+q.marks+' Marks</span></p>'+
+      '<p class="q-en en">'+esc(q.en)+' <span class="q-mark num">'+q.marks+' Marks</span></p>'+
+      '<p class="q-ar">'+esc(q.ar)+'</p>'+
       '<div class="essay-box">'+
         '<textarea class="essay-ta" data-essay="'+q.id+'" placeholder="'+esc(q.placeholder)+'">'+esc(val)+'</textarea>'+
         '<div class="essay-meta"><span>يُقيَّم تلقائياً حسب الكلمات المفتاحية والوضوح</span><span class="num">'+val.trim().length+' chars</span></div>'+
       '</div>'+
     '</div></div></div>';
 }
-function simHtml(sim){
-  const st = state.sims[sim.id];
-  const placedCount = sim.items.filter(i => st.placed[i.id]).length;
-  const pool = sim.items.filter(i => !st.placed[i.id]);
-  const chip = i => '<button type="button" class="chip'+(st.sel===i.id?' sel':'')+'" data-sim="'+sim.id+'" data-item="'+i.id+'">'+
-    '<span class="ci">'+i.ico+'</span><span class="ct">'+esc(i.t)+'<span class="en">'+esc(i.en)+'</span></span></button>';
-  const binHtml = b => {
-    const got = sim.items.filter(i => st.placed[i.id] && i.bin===b.id);
-    return '<div class="bin'+(st.sel?' hot':'')+'" data-sim="'+sim.id+'" data-bin="'+b.id+'">'+
-      '<div class="bt"><span class="bi">'+b.ico+'</span><span>'+esc(b.t)+'<span class="en">'+esc(b.en)+'</span></span></div>'+
-      '<div class="got">'+got.map(i => '<span>'+i.ico+' '+esc(i.t)+'</span>').join('')+'</div></div>';
-  };
-  return '<div class="sim" id="sim-'+sim.id+'">'+
-    '<div class="sim-h"><span class="qn task num">T'+sim.n+'</span>'+
-      '<div class="sim-t"><div class="s-en en">'+esc(sim.en)+'</div><div class="s-ar">'+esc(sim.title)+'</div></div>'+
-      '<div class="b num'+(placedCount===sim.marks?' full':'')+'">'+placedCount+' / '+sim.marks+'</div></div>'+
-    '<div class="story"><span class="av">'+sim.ico+'</span><div><p class="sa">'+esc(sim.storyAr)+'</p><p class="se en">'+esc(sim.storyEn)+'</p></div></div>'+
-    '<p class="sim-note">'+esc(sim.note)+(FIRST_TRY?' • كل بطاقة بدرجة لو اتحطت صح من أول محاولة.':'')+'</p>'+
-    '<div class="pool wide">'+(pool.length? pool.map(chip).join('') : '<span class="sim-note" style="margin:0">خلصت كل البطاقات ✓</span>')+'</div>'+
-    '<div class="bins">'+sim.bins.map(binHtml).join('')+'</div>'+
-    (st.fb ? '<p class="sim-fb '+(st.fb.ok?'ok':'no')+'" role="status">'+esc(st.fb.t)+'</p>' : '')+
+
+function missionHtml(m, i){
+  const st = state.missions[m.id];
+  const cardCls = 'mission' + (st.solved ? (st.wrong && FIRST_TRY ? ' solved-late' : ' solved') : '');
+  const statusCls = 'm-status ' + (st.solved ? (st.wrong && FIRST_TRY ? 'late' : 'ok') : 'wait');
+  const statusTxt = st.solved ? (st.wrong && FIRST_TRY ? '✔ محلول (بدون درجة)' : '✔ إجابة صحيحة') : 'قيد الانتظار';
+  return '<div class="'+cardCls+'" id="ms-'+m.id+'">'+
+    '<div class="m-top">'+
+      '<span class="m-num num">'+(i+1)+'</span>'+
+      '<div class="m-txt">'+
+        '<p class="m-en en">'+esc(m.en)+'</p>'+
+        '<p class="m-ar">'+esc(m.ar)+'</p>'+
+      '</div>'+
+      '<span class="'+statusCls+'">'+statusTxt+'</span>'+
+    '</div>'+
+    '<div class="m-btns">'+
+      TECHS.map(t => {
+        const isCorrect = st.solved && m.ans === t.id;
+        const isWrongTry = !st.solved && st.wrongBtn === t.id;
+        const cls = 'm-btn' + (isCorrect ? ' correct' : '') + (isWrongTry ? ' wrong-try' : '');
+        return '<button type="button" class="'+cls+'" data-ms="'+m.id+'" data-tech="'+t.id+'"'+(st.solved?' disabled':'')+'>'+
+          '<span class="ico">'+t.ico+'</span>'+
+          '<span class="en-lbl en">'+t.en+'</span>'+
+          '<span class="ar-lbl">'+t.ar+'</span>'+
+        '</button>';
+      }).join('')+
+    '</div>'+
+    (st.fb ? '<div class="m-fb '+st.fb.cls+'">'+esc(st.fb.t)+'</div>' : '')+
   '</div>';
 }
+
+function controlPanelHtml(){
+  return '<div class="ctrl-intro">'+
+    '<span class="av">🎛️</span>'+
+    '<div><p class="ie en">Smart System Control Panel: Tap the right technology (IoT, AI, or Robotics) for each mission below.</p>'+
+    '<p class="ia">لوحة التحكم الذكية: اضغط على زر التكنولوجيا المسؤولة (إنترنت الأشياء، الذكاء الاصطناعي، أم الروبوتات) لكل موقف • كل موقف بدرجة لو اخترته صح من أول محاولة.</p></div>'+
+  '</div>'+
+  '<div class="mission-list">'+ MISSIONS.map(missionHtml).join('') + '</div>';
+}
+
 function sectionHtml(title, en, body, extra){
   return '<section class="card"><div class="card-h"><h2>'+title+' <span class="en">'+en+'</span></h2>'+
     (extra? '<p>'+extra+'</p>':'') +'</div><div class="card-b">'+body+'</div></section>';
 }
+
 function renderExam(){
   $('parts').innerHTML =
-    sectionHtml('صح أم خطأ','True / False', TF.map(tfHtml).join(''), '<span class="en">5 Marks</span>') +
-    sectionHtml('اختر الإجابة الصحيحة','Multiple Choice', MCQ.map(mcqHtml).join(''), '<span class="en">5 Marks</span>') +
-    sectionHtml('اكتب المصطلح','Write the Term', TERMS.map((q,i) => shortHtml(q,i,'T','term')).join(''), '<span class="en">5 Marks</span>') +
-    sectionHtml('أكمل','Complete', FILL.map((q,i) => shortHtml(q,i,'C','fill')).join(''), '<span class="en">5 Marks</span>') +
-    sectionHtml('الأسئلة المقالية','Essay Questions', ESSAYS.map(essayHtml).join(''), '<span class="en">10 Marks</span>') +
-    sectionHtml('المهمة التفاعلية','Interactive Task', SIMS.map(simHtml).join(''), '<span class="en">5 Marks</span>');
+    sectionHtml('صح أم خطأ','True / False', TF.map(tfHtml).join(''), '5 Marks • اختر صح (True) أو خطأ (False)') +
+    sectionHtml('اختر الإجابة الصحيحة','Multiple Choice', MCQ.map(mcqHtml).join(''), '5 Marks • اختر الإجابة الأدق') +
+    sectionHtml('اكتب المصطلح','Write the Term', TERMS.map((q,i) => shortHtml(q,i,'T','term')).join(''), '5 Marks • اكتب المصطلح العلمي (عربي أو إنجليزي)') +
+    sectionHtml('أكمل','Complete', FILL.map((q,i) => shortHtml(q,i,'C','fill')).join(''), '5 Marks • أكمل الكلمة الناقصة') +
+    sectionHtml('الأسئلة المقالية','Essay Questions', ESSAYS.map(essayHtml).join(''), '10 Marks • أجب باختصار ووضوح') +
+    sectionHtml('لوحة التحكم الذكية','Interactive Control Panel', controlPanelHtml(), '5 Marks • مهمة تفاعلية فورية');
   updateProgress();
 }
+
 function updateProgress(){
   let done = 0, total = 0;
   TF.forEach(q => { total++; if(state.tf[q.id]!==undefined) done++; });
   MCQ.forEach(q => { total++; if(state.mcq[q.id]!==undefined) done++; });
   TERMS.forEach(q => { total++; if((state.short[q.id]||'').trim()) done++; });
   FILL.forEach(q => { total++; if((state.short[q.id]||'').trim()) done++; });
-  SIMS.forEach(s => { const st = state.sims[s.id]; s.items.forEach(i => { total++; if(st.placed[i.id]) done++; }); });
+  MISSIONS.forEach(m => { total++; if(state.missions[m.id].solved) done++; });
   ESSAYS.forEach(q => { total += q.marks; if((state.essay[q.id] || '').trim().length > 0) done += q.marks; });
   $('prog-done').textContent = done;
   $('prog-total').textContent = total;
@@ -633,15 +673,24 @@ document.addEventListener('click', function(e){
   if(tf){ const id = tf.getAttribute('data-tf'); state.tf[id] = tf.getAttribute('data-val')==='1'; refreshQ(id); updateProgress(); return; }
   const mc = t.closest && t.closest('[data-mcq]');
   if(mc){ const id = mc.getAttribute('data-mcq'); state.mcq[id] = Number(mc.getAttribute('data-opt')); refreshQ(id); updateProgress(); return; }
-  const chip = t.closest && t.closest('.chip');
-  if(chip){ const sid = chip.getAttribute('data-sim'); state.sims[sid].sel = chip.getAttribute('data-item'); redrawSim(sid); return; }
-  const bin = t.closest && t.closest('.bin');
-  if(bin){
-    const sid = bin.getAttribute('data-sim'), bid = bin.getAttribute('data-bin');
-    const st = state.sims[sid]; if(!st.sel) return;
-    const sim = SIMS.find(s => s.id===sid), item = sim.items.find(i => i.id===st.sel);
-    if(item.bin===bid){ st.placed[item.id]=true; st.sel=null; st.fb={ok:true,t:'✔ صح! '+item.why}; redrawSim(sid); updateProgress(); }
-    else { st.wrong++; st.wrongItems[item.id]=true; st.sel=null; st.fb={ok:false,t:'مش هنا 🤔 جرّب مكان تاني.'+(FIRST_TRY?' (البطاقة دي مش هتاخد درجة)':'')}; redrawSim(sid); }
+  const mb = t.closest && t.closest('[data-ms]');
+  if(mb){
+    const mid = mb.getAttribute('data-ms'), tech = mb.getAttribute('data-tech');
+    const st = state.missions[mid];
+    if(st.solved) return;
+    const m = MISSIONS.find(x => x.id === mid);
+    if(tech === m.ans){
+      st.solved = true;
+      st.wrongBtn = null;
+      st.fb = { cls: (st.wrong && FIRST_TRY) ? 'late' : 'ok', t: '✔ ' + m.why + ((st.wrong && FIRST_TRY) ? ' (تم حلها بعد محاولة خاطئة)' : '') };
+      refreshMission(mid);
+      updateProgress();
+    } else {
+      st.wrong = true;
+      st.wrongBtn = tech;
+      st.fb = { cls:'no', t:'✘ مش التكنولوجيا دي! فكر تاني وجرّب زر تاني.' + (FIRST_TRY ? ' (النقطة راحت من أول محاولة)' : '') };
+      refreshMission(mid);
+    }
     return;
   }
   if(t.closest('#btn-start')){ startExam(); return; }
@@ -655,7 +704,11 @@ function refreshQ(id){
   const q = TF.find(x => x.id===id); if(q){ const el = $('w-'+id); if(el) el.outerHTML = tfHtml(q, TF.indexOf(q)); return; }
   const m = MCQ.find(x => x.id===id); if(m){ const el = $('w-'+id); if(el) el.outerHTML = mcqHtml(m, MCQ.indexOf(m)); }
 }
-function redrawSim(id){ const sim = SIMS.find(s => s.id===id); const el = $('sim-'+id); if(el) el.outerHTML = simHtml(sim); }
+function refreshMission(id){
+  const idx = MISSIONS.findIndex(x => x.id===id);
+  const el = $('ms-'+id);
+  if(el && idx >= 0) el.outerHTML = missionHtml(MISSIONS[idx], idx);
+}
 
 /* ---- بوابة الرقم: بنسأل قايمة المستر قبل ما الأسئلة تفتح ---- */
 const CHECKNUM_URL = "https://script.google.com/macros/s/AKfycbwdXZMzi5pAfxbH0uSDeOEho9fcmfru8nUW-KiOkhKH24bvqlQl4VcBGFTKwWONNIHg/exec";
@@ -724,9 +777,9 @@ function submitExam(){
     const el = $('w-'+miss[0].id); if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
     alertBox('فيه سؤال لسه ما اتجاوبش', 'جاوب على كل أسئلة صح/خطأ والاختيار من متعدد والمصطلحات وأكمل قبل التسليم.'); return;
   }
-  const ms = SIMS.filter(s => s.items.some(i => !state.sims[s.id].placed[i.id]));
+  const mm = MISSIONS.filter(m => !state.missions[m.id].solved);
   const me = ESSAYS.filter(q => !(state.essay[q.id] || '').trim());
-  if(ms.length || me.length){ showConfirm(ms, me); return; }
+  if(mm.length || me.length){ showConfirm(mm, me); return; }
   finishExam();
 }
 function alertBox(title, msg){
@@ -734,10 +787,11 @@ function alertBox(title, msg){
   d.innerHTML='<div class="cf-box"><h3>'+esc(title)+'</h3><p class="cf-note">'+esc(msg)+'</p><div class="cf-act"><button type="button" id="cf-back">رجوع</button></div></div>';
   document.body.appendChild(d);
 }
-function showConfirm(sims, essays){
+function showConfirm(missions, essays){
   hideConfirm(); const d = document.createElement('div'); d.className='cf'; d.id='cf';
-  const items = sims.map(s => '<li><b>'+esc(s.title)+':</b> '+simPts(s)+' / '+s.marks+'</li>')
-    .concat(essays.length ? ['<li><b>الأسئلة المقالية المتبقية:</b> '+essays.length+'</li>'] : []);
+  const items = [];
+  if(missions.length) items.push('<li><b>لوحة التحكم الذكية (مواقف متبقية):</b> '+missions.length+'</li>');
+  if(essays.length) items.push('<li><b>الأسئلة المقالية المتبقية:</b> '+essays.length+'</li>');
   d.innerHTML='<div class="cf-box"><h3>قبل ما تسلّم</h3><p class="cf-lead">فيه أجزاء لسه ما اكتملتش:</p><ul>'+
     items.join('')+
     '</ul><div class="cf-act"><button type="button" id="cf-go">سلّم على أي حال</button><button type="button" id="cf-back">رجوع أكمل</button></div></div>';
@@ -751,7 +805,7 @@ function finishExam(){
   const mcq = MCQ.filter(q => state.mcq[q.id]===q.a).length;
   const terms = TERMS.filter(q => shortScore(q)).length;
   const fill = FILL.filter(q => shortScore(q)).length;
-  const task = simPts(SIMS[0]);
+  const task = missionPts();
   const essay = ESSAYS.reduce((sum, q) => sum + essayScore(q), 0);
   const total = tf + mcq + terms + fill + task + essay;
   const pct = Math.round(total / MAX * 100);
@@ -842,15 +896,13 @@ function renderReview(){
       '<div class="line"><span class="lb">إجابتك:</span><span class="mine">'+(mine ? esc(mine) : 'لم تُكتب إجابة')+'</span></div>'+
       '<div class="why"><b>الإجابة الصحيحة:</b> '+esc(q.model)+'</div></div>');
   });
-  SIMS.forEach(sim => {
-    sim.items.forEach(it => {
-      const stt = state.sims[sim.id];
-      if(stt.placed[it.id] && !(FIRST_TRY && stt.wrongItems[it.id])) return;
-      const bin = sim.bins.find(b => b.id===it.bin);
-      out.push('<div class="wrong"><span class="tag">'+esc(sim.title)+'</span><p class="qq en">'+esc(it.en)+'</p><p class="qa">'+esc(it.t)+'</p>'+
-        '<div class="line"><span class="lb">المكان الصحيح:</span><span class="ok">'+esc(bin.t)+' — '+esc(bin.en)+'</span></div>'+
-        '<div class="why">'+esc(it.why)+'</div></div>');
-    });
+  MISSIONS.forEach((m,i) => {
+    const st = state.missions[m.id];
+    if(st.solved && !(FIRST_TRY && st.wrong)) return;
+    const tech = TECHS.find(t => t.id === m.ans);
+    out.push('<div class="wrong"><span class="tag">لوحة التحكم • موقف '+(i+1)+'</span><p class="qq en">'+esc(m.en)+'</p><p class="qa">'+esc(m.ar)+'</p>'+
+      '<div class="line"><span class="lb">الإجابة الصحيحة:</span><span class="ok">'+tech.ico+' '+tech.en+' — '+tech.ar+'</span></div>'+
+      '<div class="why">'+esc(m.why)+'</div></div>');
   });
   ESSAYS.forEach((q,i) => {
     const mine = (state.essay[q.id] || '').trim();
