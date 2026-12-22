@@ -828,7 +828,7 @@ function finishExam(){
 }
 
 /* ================= الإرسال للفورم ================= */
-let gfAttempt = 0, gfLastScore = '';
+let gfAttempt = 0, gfLastScore = '', gfBusy = false, gfDone = false;
 function setGF(kind, html){
   const b = $('gfs');
   b.className = 'gfs' + (kind==='ok' ? ' ok' : kind==='bad' ? ' bad' : '');
@@ -838,6 +838,8 @@ function setGF(kind, html){
 }
 function sendScore(scoreText){
   if(!FORM.action){ setGF('bad', 'لم يتم ربط نموذج Google بعد.'); return; }
+  if(gfBusy || gfDone) return;
+  gfBusy = true;
   gfLastScore = scoreText;
   const attempt = ++gfAttempt;
   const body = new URLSearchParams();
@@ -846,18 +848,28 @@ function sendScore(scoreText){
   body.set(FORM.score, scoreText);
   body.set('pageHistory', '0');
   setGF('wait', 'جارٍ إرسال الدرجة…');
-  fetch(FORM.action, {method:'POST', mode:'no-cors', cache:'no-store',
+  let ok = false;
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 20000);
+  const opts = {method:'POST', mode:'no-cors', cache:'no-store',
       headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
-      body: body.toString()})
+      body: body.toString()};
+  if(ctrl) opts.signal = ctrl.signal;
+  fetch(FORM.action, opts)
+    .then(function(){ ok = true; })
+    .catch(function(){ ok = false; })
     .then(function(){
+      clearTimeout(timer);
       if(attempt !== gfAttempt) return;
-      setGF('ok', 'تم التسجيل ✓<span class="sub">درجتك وصلت للمدرس. لو حبيت تتأكد، خد صورة من الشاشة دي.</span>');
-    })
-    .catch(function(){
-      if(attempt !== gfAttempt) return;
-      setGF('bad', 'الإرسال ما وصلش — إعادة الإرسال' +
-        '<span class="sub">اضغط الزر تحت، ولو لسه ما وصلش خد صورة من الشاشة دي وابتعتها للمدرس.</span>' +
-        '<button type="button" id="gf-retry">إعادة الإرسال</button>');
+      gfBusy = false;
+      if(ok){
+        gfDone = true;
+        setGF('ok', 'تم التسجيل ✓<span class="sub">درجتك وصلت للمدرس. لو حبيت تتأكد، خد صورة من الشاشة دي.</span>');
+      } else {
+        setGF('bad', 'الإرسال ما وصلش' +
+          '<span class="sub">اضغط الزر تحت، ولو لسه ما وصلش خد صورة من الشاشة دي وابتعتها للمدرس.</span>' +
+          '<button type="button" id="gf-retry">إعادة الإرسال</button>');
+      }
     });
 }
 document.addEventListener('click', function(e){
