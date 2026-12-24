@@ -839,6 +839,10 @@ footer{padding:24px 14px 10px;font-size:11px}
 .br-status{direction:rtl;text-align:right;background:#f8f9fa;border-top:1px solid #e0e0e0;padding:4px 10px;font-size:11px;font-weight:800;color:#5f6368}
 @media(prefers-reduced-motion:reduce){.slot.empty.next,.prev-win.loading .br-load{animation:none}}
 </style>
+<style>
+.prev-win.look{outline:4px solid #fbbf24;outline-offset:2px}
+@media(max-width:560px){.prev-win iframe{height:220px}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1123,13 +1127,30 @@ function codeOf(t, useCorrect){
     return line.replace(/%(\d+)%/g, function(m, i){ return vals[+i] || ''; });
   }).join('\n');
 }
+function freeRange(t){
+  if(t.kind !== 'html') return [2, t.answer.length - 2];
+  return t.id === 'q6' ? [1, 2] : null;
+}
+function fits(t, i, tk){
+  const r = freeRange(t);
+  if(r && i >= r[0] && i <= r[1]) return t.answer.slice(r[0], r[1] + 1).indexOf(tk) >= 0;
+  return t.answer[i] === tk;
+}
+function allFit(t, s){ return t.answer.every(function(x, i){ return fits(t, i, s.slots[i]); }); }
+// live effect: each CSS declaration applies as soon as it is placed
+function liveCss(t){
+  const s = st(t.id);
+  if(s.done) return codeOf(t, true);
+  if(s.slots[0] !== t.answer[0] || s.slots[1] !== '{') return '';
+  return t.answer[0] + '{' + s.slots.slice(2).filter(function(x){ return x && x.indexOf(':') > 0; }).join('') + '}';
+}
 function blockOk(txt){
   // a block only reaches the browser preview when it is a well formed CSS rule
   return /^\s*[.#]?[A-Za-z][\w-]*\s*\{[^{}]*\}\s*$/.test(txt) && txt.indexOf(':') > 0;
 }
 function allCss(onlyCorrect){
   return TASKS.filter(function(t){ return t.kind !== 'html'; }).map(function(t){
-    const txt = codeOf(t, onlyCorrect || st(t.id).done);
+    const txt = onlyCorrect ? codeOf(t, true) : liveCss(t);
     return blockOk(txt) ? txt : '';
   }).join('\n');
 }
@@ -1166,7 +1187,7 @@ function bankHtml(t){
         '<span class="par">( <b>' + (placed ? i + 1 : '&nbsp;') + '</b> )<\/span>' +
         '<span><span class="tx-en mono2">' + esc(tk) + '<\/span><\/span></li>';
     }).join('') +
-    '</ul><p>' + (s.done ? 'انتهى السؤال' : 'الرقم بين القوسين هو ترتيب الأمر في الكود') + '<\/p></aside>';
+    '</ul><p>' + (s.done ? 'انتهى السؤال' : 'خصائص CSS تقدر ترتبها بأي ترتيب') + '<\/p></aside>';
 }
 
 function codeHtml(t){
@@ -1191,7 +1212,7 @@ function fbHtml(t){
   const s = st(t.id);
   if(!s.done) return '';
   const half = Math.round(t.marks / 2);
-  const exact = t.answer.every(function(tk, i){ return s.slots[i] === tk; });
+  const exact = allFit(t, s);
   let head;
   if(s.ok) head = '<span class="h">✔ الترتيب صح — ' + t.marks + ' من ' + t.marks + ' <span class="en">Correct order<\/span><\/span>';
   else if(exact) head = '<span class="h">⚠ الترتيب صح بس كان فيه أوامر غلط في مكانها — ' + half + ' من ' + t.marks + ' <span class="en">Right order, wrong tries<\/span><\/span>';
@@ -1276,15 +1297,35 @@ function updateProgress(){
 }
 
 /* ---------- التحريك ---------- */
+let backY = null, fxTimer = null;
+function showEffect(id, y){
+  clearTimeout(fxTimer);
+  const f = $('prev-' + id); if(!f) return;
+  const w = f.closest('.prev-win'), top = document.querySelector('.top');
+  const head = top ? Math.max(0, top.getBoundingClientRect().bottom) : 0;
+  const box = w.getBoundingClientRect();
+  const hidden = box.top < head || box.bottom > window.innerHeight;
+  backY = y;
+  if(hidden) window.scrollTo({ top: window.pageYOffset + box.top - head - 8, behavior:'smooth' });
+  w.classList.add('look');
+  fxTimer = setTimeout(function(){
+    w.classList.remove('look');
+    if(backY !== null){ if(hidden) window.scrollTo({ top: backY, behavior:'smooth' }); backY = null; }
+    else { const fb = $('fb-' + id); if(fb) fb.scrollIntoView({ behavior:'smooth', block:'center' }); }
+  }, 2200);
+}
 function place(id, tk){
   const t = taskOf(id), s = st(id);
   if(s.done || s.slots.indexOf(tk) >= 0) return;
   const i = s.slots.indexOf(null);
   if(i < 0) return;
   s.slots[i] = tk;
-  if(t.answer[i] !== tk) s.wrong++;
+  if(!fits(t, i, tk)) s.wrong++;
   sfx('click');
-  if(s.slots.indexOf(null) < 0) judge(t); else paint(t);
+  const full = s.slots.indexOf(null) < 0;
+  const y = backY === null ? window.pageYOffset : backY;
+  if(full) judge(t); else paint(t);
+  showEffect(id, full ? null : y);
 }
 function take(id, i){
   const t = taskOf(id), s = st(id);
@@ -1296,16 +1337,12 @@ function take(id, i){
 }
 function judge(t){
   const s = st(t.id);
-  const exact = t.answer.every(function(tk, i){ return s.slots[i] === tk; });
+  const exact = allFit(t, s);
   s.done = true;
   s.ok = exact && s.wrong === 0;
   s.marks = exact ? (s.wrong === 0 ? t.marks : Math.round(t.marks / 2)) : 0;
   sfx(s.ok ? 'ok' : 'bad');
   paint(t);
-  setTimeout(function(){
-    const el = $('fb-' + t.id);
-    if(el && el.scrollIntoView) el.scrollIntoView({ behavior:'smooth', block:'center' });
-  }, 120);
 }
 function endTask(id){
   const t = taskOf(id), s = st(id);
@@ -1359,7 +1396,7 @@ function renderReview(){
   const out = [];
   TASKS.forEach(function(t){
     const s = st(t.id);
-    const exact = t.answer.every(function(tk, i){ return s.slots[i] === tk; });
+    const exact = allFit(t, s);
     const cls = s.ok ? 'ok' : 'no';
     const tag = 'Q' + t.n + ' &bull; ' + (s.ok ? 'صح' : 'محتاج مراجعة');
     const mine = '<div class="exline" style="margin-top:5px;font-size:11.5px">' + t.slotsToCode(s) + '<\/div>';
