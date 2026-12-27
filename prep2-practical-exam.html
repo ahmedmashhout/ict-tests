@@ -1421,7 +1421,11 @@ const FORM = {
   num:   "entry.775935737",
   score: "entry.1072108779"
 };
-function digitsOnly(s){ return String(s == null ? "" : s).replace(/[^0-9]/g, ""); }
+function digitsOnly(s){
+  return String(s == null ? "" : s).replace(/[\u0660-\u0669]/g,function(d){ return String(d.charCodeAt(0)-0x0660); })
+    .replace(/[\u06F0-\u06F9]/g,function(d){ return String(d.charCodeAt(0)-0x06F0); })
+    .replace(/\s+/g,"");
+}
 function sfx(){} 
 /* ---------- البوابة ---------- */
 async function checkNumber(num){
