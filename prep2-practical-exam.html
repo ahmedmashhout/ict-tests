@@ -1163,7 +1163,7 @@ const TASKS = [
     tpl:['%0%','  %1% %2% %3%','%4%'],
     answer:['<footer>','<p>','Student Information &copy; 2025','<\/p>','</footer>'],
     bank:['<p>','</footer>','Student Information &copy; 2025','<footer>','<\/p>'],
-    why:'الفوتر آخر الصفحة، وجواه فقرة p فيها سطر حقوق النشر. الرمز &copy; هو علامة ©، والفقرة بتتفتح بـ p وبتتقفل بـ /p.'
+    why:'الفوتر آخر الصفحة، وجواه فقرة فيها سطر حقوق النشر. علامة حقوق النشر © بتتكتب في الكود برمز خاص، والفقرة ليها وسم فتح ووسم إغلاق والنص مكتوب بينهما.'
   },
   { id:'q9', n:9, marks:5, kind:'html',
     en:'Write the outer skeleton of the page: document type, html, head, body.',
@@ -1292,12 +1292,10 @@ function codeHtml(t){
 function fbHtml(t){
   const s = st(t.id);
   if(!s.done) return '';
-  const half = Math.round(t.marks / 2);
   const exact = allFit(t, s);
   let head;
-  if(s.ok) head = '<span class="h">✔ الترتيب صح — ' + t.marks + ' من ' + t.marks + ' <span class="en">Correct order<\/span><\/span>';
-  else if(exact) head = '<span class="h">⚠ الترتيب صح بس كان فيه أوامر غلط في مكانها — ' + half + ' من ' + t.marks + ' <span class="en">Right order, wrong tries<\/span><\/span>';
-  else head = '<span class="h">✘ الترتيب مش مظبوط — 0 من ' + t.marks + ' <span class="en">Wrong order<\/span><\/span>';
+  if(exact) head = '<span class="h">✔ أحسنت، الترتيب صح — ' + t.marks + ' من ' + t.marks + ' <span class="en">Correct order<\/span><\/span>';
+  else head = '<span class="h">✘ فيه أوامر مش في مكانها — ' + s.marks + ' من ' + t.marks + ' <span class="en">Check the order<\/span><\/span>';
   let out = '<div class="tfb ' + (s.ok ? 'ok' : 'no') + '" id="fb-' + t.id + '">' + head;
   if(!exact){
     out += '<div style="margin-top:6px;font-size:11px;font-weight:800">ترتيبك <span class="en">Your order<\/span><\/div>' +
@@ -1305,7 +1303,7 @@ function fbHtml(t){
   }
   out += '<div style="margin-top:6px;font-size:11px;font-weight:800">الكود الصح <span class="en">The correct code<\/span><\/div>' +
     '<div class="exline" style="margin-top:4px;font-size:11.5px">' + esc(codeOf(t, true)) + '<\/div>';
-  if(s.wrong) out += '<div class="mine">محاولات غلط: ' + s.wrong + '<\/div>';
+  if(s.wrong && exact) out += '<div class="mine">غلطت ورجعت صلّحت أثناء الحل — ده عادي ومش بينقّص درجتك.<\/div>';
   out += '<div class="why"><b>ليه؟</b> ' + esc(t.why) + '<\/div><\/div>';
   return out;
 }
@@ -1420,8 +1418,14 @@ function judge(t){
   const s = st(t.id);
   const exact = allFit(t, s);
   s.done = true;
-  s.ok = exact && s.wrong === 0;
-  s.marks = exact ? (s.wrong === 0 ? t.marks : Math.round(t.marks / 2)) : 0;
+  // الدرجة على الترتيب النهائي بس: الصح الكامل ياخد الدرجة كاملة مهما غلط وصلّح أثناء الحل
+  s.ok = exact;
+  if(exact){
+    s.marks = t.marks;
+  }else{
+    const right = t.answer.filter(function(x, i){ return fits(t, i, s.slots[i]); }).length;
+    s.marks = Math.min(t.marks - 1, Math.round(t.marks * right / t.answer.length));
+  }
   sfx(s.ok ? 'ok' : 'bad');
   paint(t);
 }
@@ -1479,7 +1483,7 @@ function renderReview(){
     const s = st(t.id);
     const exact = allFit(t, s);
     const cls = s.ok ? 'ok' : 'no';
-    const tag = 'Q' + t.n + ' &bull; ' + (s.ok ? 'صح' : 'محتاج مراجعة');
+    const tag = 'Q' + t.n + ' &bull; ' + (s.ok ? 'صح' : (s.marks ? 'جزئي — محتاج مراجعة' : 'محتاج مراجعة'));
     const mine = '<div class="exline" style="margin-top:5px;font-size:11.5px">' + t.slotsToCode(s) + '<\/div>';
     const right = '<div class="exline" style="margin-top:5px;font-size:11.5px">' + esc(codeOf(t, true)) + '<\/div>';
     out.push('<div class="rev-i ' + cls + '">' +
